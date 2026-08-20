@@ -1,30 +1,78 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Pokédex GO</title>
 
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#e53935">
+
+    <!-- Icono -->
+    <link
+        rel="icon"
+        href="https://upload.wikimedia.org/wikipedia/commons/5/51/Pokebola-pokeball-png-0.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
+    >
+
     <style>
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
         }
 
         body {
+            font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #e53935, #b71c1c);
             color: #222;
-            padding: 20px;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(255,255,255,.15) 0 80px,
+                    transparent 81px
+                ),
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(255,255,255,.10) 0 120px,
+                    transparent 121px
+                ),
+                linear-gradient(
+                    135deg,
+                    #ff3b30 0%,
+                    #e53935 35%,
+                    #b71c1c 100%
+                );
+
+            background-attachment: fixed;
+
+            padding: 25px 15px;
         }
 
+
+        /* =========================
+           APP
+        ========================= */
+
         .app {
-            max-width: 500px;
+            width: 100%;
+            max-width: 520px;
             margin: auto;
         }
+
+
+        /* =========================
+           HEADER
+        ========================= */
 
         header {
             text-align: center;
@@ -32,98 +80,280 @@
             margin-bottom: 20px;
         }
 
-        header h1 {
-            font-size: 35px;
+        .logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+
+            filter:
+                drop-shadow(0 8px 10px rgba(0,0,0,.35));
+
             margin-bottom: 5px;
+
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        header h1 {
+            font-size: 38px;
+            font-weight: 900;
+            text-shadow:
+                0 3px 0 rgba(0,0,0,.2);
         }
 
         header p {
-            opacity: 0.9;
+            margin-top: 5px;
+            opacity: .9;
         }
 
-        .search {
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
             display: flex;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
-        .search input {
+        .search-box input {
             flex: 1;
-            padding: 14px;
+
             border: none;
-            border-radius: 12px;
-            font-size: 16px;
             outline: none;
+
+            padding: 16px 18px;
+
+            border-radius: 15px;
+
+            font-size: 16px;
+
+            background: white;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,.18);
         }
 
-        .search button {
+        .search-box button {
             border: none;
+            border-radius: 15px;
+
+            padding: 0 20px;
+
             background: #222;
             color: white;
-            padding: 0 18px;
-            border-radius: 12px;
+
+            font-size: 20px;
+
             cursor: pointer;
-            font-size: 16px;
+
+            transition: .2s;
         }
 
-        .search button:hover {
+        .search-box button:hover {
+            transform: scale(1.05);
             background: #000;
         }
 
-        .card {
-            background: white;
-            border-radius: 25px;
-            padding: 25px;
+
+        .search-help {
+            color: white;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+
+            opacity: .85;
+        }
+
+
+        /* =========================
+           MENSAJES
+        ========================= */
+
+        .message {
+            color: white;
+            text-align: center;
+
+            min-height: 25px;
+
+            margin-bottom: 10px;
+
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+
+            color: white;
+
+            text-align: center;
+
+            font-size: 18px;
+
+            margin: 15px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            display: none;
+
+            background: rgba(255,255,255,.97);
+
+            border-radius: 30px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.3);
+
+            animation:
+                aparecer .3s ease;
+        }
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           POKEMON IMAGE
+        ========================= */
+
+        .pokemon-image-container {
+            width: 240px;
+            height: 240px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #ffffff 0%,
+                    #eeeeee 55%,
+                    #d7d7d7 100%
+                );
+
+            box-shadow:
+                inset 0 0 30px rgba(0,0,0,.08);
+
+            overflow: hidden;
         }
 
         .pokemon-image {
             width: 220px;
             height: 220px;
+
             object-fit: contain;
-            background: #f3f3f3;
-            border-radius: 50%;
-            margin: 10px auto 15px;
-            display: block;
+
+            filter:
+                drop-shadow(0 10px 8px rgba(0,0,0,.2));
         }
 
+
+        /* =========================
+           NOMBRE
+        ========================= */
+
         .pokemon-name {
-            font-size: 32px;
+            font-size: 34px;
+
             text-transform: capitalize;
-            margin-bottom: 5px;
+
+            margin-top: 15px;
         }
 
         .pokemon-number {
             color: #888;
-            margin-bottom: 15px;
+
+            font-size: 18px;
+
+            margin-top: 4px;
         }
+
+
+        /* =========================
+           TIPOS
+        ========================= */
 
         .types {
             display: flex;
+
             justify-content: center;
+
             gap: 8px;
-            margin-bottom: 20px;
+
+            margin: 18px 0;
         }
 
         .type {
             color: white;
-            padding: 7px 14px;
+
+            padding: 7px 15px;
+
             border-radius: 20px;
-            text-transform: capitalize;
+
+            font-size: 13px;
+
             font-weight: bold;
-            font-size: 14px;
+
+            text-transform: capitalize;
         }
 
         .normal { background: #A8A77A; }
         .fire { background: #EE8130; }
         .water { background: #6390F0; }
-        .electric { background: #F7D02C; color: #222; }
+        .electric {
+            background: #F7D02C;
+            color: #222;
+        }
+
         .grass { background: #7AC74C; }
-        .ice { background: #96D9D6; color: #222; }
+        .ice {
+            background: #96D9D6;
+            color: #222;
+        }
+
         .fighting { background: #C22E28; }
         .poison { background: #A33EA1; }
-        .ground { background: #E2BF65; color: #222; }
+        .ground {
+            background: #E2BF65;
+            color: #222;
+        }
+
         .flying { background: #A98FF3; }
         .psychic { background: #F95587; }
         .bug { background: #A6B91A; }
@@ -131,42 +361,138 @@
         .ghost { background: #735797; }
         .dragon { background: #6F35FC; }
         .dark { background: #705746; }
-        .steel { background: #B7B7CE; color: #222; }
+        .steel {
+            background: #B7B7CE;
+            color: #222;
+        }
+
         .fairy { background: #D685AD; }
+
+
+        /* =========================
+           STATS
+        ========================= */
 
         .stats {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
             gap: 10px;
-            margin-bottom: 20px;
+
+            margin-top: 15px;
         }
 
         .stat {
-            background: #f5f5f5;
-            padding: 15px;
-            border-radius: 12px;
+            background: #f3f3f3;
+
+            border-radius: 15px;
+
+            padding: 14px;
+        }
+
+        .stat span {
+            display: block;
+
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
         }
 
         .stat strong {
-            display: block;
             font-size: 20px;
-            color: #d32f2f;
-            margin-top: 5px;
+
+            color: #e53935;
         }
+
+
+        /* =========================
+           BASE STATS
+        ========================= */
+
+        .base-stats {
+            margin-top: 20px;
+
+            text-align: left;
+        }
+
+        .base-stats h3 {
+            margin-bottom: 12px;
+        }
+
+        .stat-row {
+            margin-bottom: 10px;
+        }
+
+        .stat-info {
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 8px;
+
+            background: #ddd;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #e53935,
+                    #ff7043
+                );
+
+            border-radius: 10px;
+        }
+
+
+        /* =========================
+           BOTONES
+        ========================= */
 
         .actions {
             display: flex;
+
             gap: 10px;
+
+            margin-top: 20px;
         }
 
         .actions button {
             flex: 1;
+
             border: none;
-            padding: 13px;
-            border-radius: 12px;
-            cursor: pointer;
+
+            padding: 14px;
+
+            border-radius: 14px;
+
             font-size: 15px;
+
             font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .actions button:hover {
+            transform: translateY(-2px);
         }
 
         .favorite {
@@ -174,107 +500,251 @@
         }
 
         .captured {
-            background: #66bb6a;
+            background: #43a047;
             color: white;
         }
 
-        .message {
-            color: white;
-            text-align: center;
-            margin: 15px 0;
-            min-height: 20px;
+
+        /* =========================
+           NAVEGACIÓN
+        ========================= */
+
+        .navigation {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
         }
+
+        .navigation button {
+            flex: 1;
+
+            border: none;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            background: #222;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .navigation button:hover {
+            background: #000;
+        }
+
+
+        /* =========================
+           CONTADOR
+        ========================= */
 
         .counter {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            padding: 15px;
-            border-radius: 15px;
+            margin-top: 18px;
+
+            padding: 16px;
+
             text-align: center;
-            margin-top: 20px;
-            font-size: 18px;
+
+            color: white;
+
+            border-radius: 16px;
+
+            background:
+                rgba(0,0,0,.2);
+
+            backdrop-filter:
+                blur(8px);
+
+            font-size: 17px;
         }
 
-        .loading {
-            display: none;
-            color: white;
-            text-align: center;
-            margin: 20px;
-            font-size: 18px;
+        .counter strong {
+            color: #ffd54f;
         }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
 
         @media (max-width: 450px) {
+
             body {
-                padding: 12px;
+                padding: 15px 10px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .pokemon-image-container {
+                width: 210px;
+                height: 210px;
             }
 
             .pokemon-image {
-                width: 180px;
-                height: 180px;
+                width: 195px;
+                height: 195px;
             }
 
             .pokemon-name {
-                font-size: 28px;
+                font-size: 29px;
             }
+
         }
+
     </style>
 </head>
+
 
 <body>
 
 <div class="app">
 
     <header>
-        <h1>🔴 Pokédex GO</h1>
-        <p>Busca y colecciona Pokémon</p>
+
+        <img
+            class="logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/5/51/Pokebola-pokeball-png-0.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
+            alt="Poké Ball"
+        >
+
+        <h1>Pokédex GO</h1>
+
+        <p>
+            Busca y colecciona Pokémon
+        </p>
+
     </header>
 
-    <div class="search">
+
+    <!-- BUSCADOR -->
+
+    <div class="search-box">
+
         <input
-            type="text"
             id="searchInput"
-            placeholder="Ej: Pikachu"
+            type="text"
+            placeholder="Nombre o número. Ej: Pikachu o 25"
+            autocomplete="off"
         >
 
         <button onclick="buscarPokemon()">
             🔎
         </button>
+
     </div>
 
-    <div id="loading" class="loading">
+    <div class="search-help">
+        Puedes buscar por nombre o número de Pokédex
+    </div>
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="loading"
+    >
         🔄 Buscando Pokémon...
     </div>
 
-    <div id="message" class="message"></div>
 
-    <div id="pokemonCard" class="card" style="display:none;">
+    <!-- MENSAJE -->
 
-        <img
-            id="pokemonImage"
-            class="pokemon-image"
-            src=""
-            alt="Pokémon"
-        >
+    <div
+        id="message"
+        class="message"
+    ></div>
 
-        <h2 id="pokemonName" class="pokemon-name"></h2>
 
-        <p id="pokemonNumber" class="pokemon-number"></p>
+    <!-- TARJETA -->
 
-        <div id="pokemonTypes" class="types"></div>
+    <div
+        id="pokemonCard"
+        class="card"
+    >
+
+        <div class="pokemon-image-container">
+
+            <img
+                id="pokemonImage"
+                class="pokemon-image"
+                src=""
+                alt="Pokémon"
+            >
+
+        </div>
+
+
+        <h2
+            id="pokemonName"
+            class="pokemon-name"
+        ></h2>
+
+
+        <p
+            id="pokemonNumber"
+            class="pokemon-number"
+        ></p>
+
+
+        <!-- TIPOS -->
+
+        <div
+            id="pokemonTypes"
+            class="types"
+        ></div>
+
+
+        <!-- INFORMACIÓN -->
 
         <div class="stats">
 
             <div class="stat">
-                ⚖️ Peso
-                <strong id="pokemonWeight"></strong>
+
+                <span>⚖️ Peso</span>
+
+                <strong
+                    id="pokemonWeight"
+                ></strong>
+
             </div>
 
+
             <div class="stat">
-                📏 Altura
-                <strong id="pokemonHeight"></strong>
+
+                <span>📏 Altura</span>
+
+                <strong
+                    id="pokemonHeight"
+                ></strong>
+
             </div>
 
         </div>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="base-stats">
+
+            <h3>
+                📊 Estadísticas
+            </h3>
+
+            <div id="baseStats"></div>
+
+        </div>
+
+
+        <!-- ACCIONES -->
 
         <div class="actions">
 
@@ -286,21 +756,50 @@
                 ❤️ Favorito
             </button>
 
+
             <button
                 id="capturedButton"
                 class="captured"
                 onclick="toggleCapturado()"
             >
-                🎯 Capturado
+                🎯 Capturar
+            </button>
+
+        </div>
+
+
+        <!-- ANTERIOR / SIGUIENTE -->
+
+        <div class="navigation">
+
+            <button
+                onclick="pokemonAnterior()"
+            >
+                ◀ Anterior
+            </button>
+
+
+            <button
+                onclick="pokemonSiguiente()"
+            >
+                Siguiente ▶
             </button>
 
         </div>
 
     </div>
 
+
+    <!-- CONTADOR -->
+
     <div class="counter">
+
         🎯 Pokémon capturados:
-        <strong id="counter">0</strong>
+
+        <strong id="counter">
+            0
+        </strong>
+
     </div>
 
 </div>
@@ -308,149 +807,374 @@
 
 <script>
 
-    // --------------------------------
-    // VARIABLES
-    // --------------------------------
+    /* =====================================
+       CONFIGURACIÓN
+    ===================================== */
+
+    const API =
+        "https://pokeapi.co/api/v2/pokemon/";
+
+
+    /* =====================================
+       VARIABLES
+    ===================================== */
 
     let pokemonActual = null;
 
+
     let favoritos =
-        JSON.parse(localStorage.getItem("favoritos")) || [];
+        JSON.parse(
+            localStorage.getItem("favoritos")
+        ) || [];
+
 
     let capturados =
-        JSON.parse(localStorage.getItem("capturados")) || [];
+        JSON.parse(
+            localStorage.getItem("capturados")
+        ) || [];
 
 
-    // --------------------------------
-    // BUSCAR POKÉMON
-    // --------------------------------
+    /* =====================================
+       BUSCAR POKÉMON
+    ===================================== */
 
     async function buscarPokemon() {
 
         const input =
-            document.getElementById("searchInput");
+            document.getElementById(
+                "searchInput"
+            );
 
-        const nombre =
+
+        let busqueda =
             input.value.trim().toLowerCase();
 
-        if (!nombre) {
-            mostrarMensaje("Escribe el nombre de un Pokémon.");
+
+        if (!busqueda) {
+
+            mostrarMensaje(
+                "⚠️ Escribe un nombre o número."
+            );
+
             return;
         }
 
+
         mostrarLoading(true);
+
+        mostrarMensaje("");
+
 
         try {
 
-            const respuesta = await fetch(
-                `https://pokeapi.co/api/v2/pokemon/${nombre}`
-            );
+            /*
+                La API acepta tanto:
+
+                /pokemon/pikachu
+
+                como:
+
+                /pokemon/25
+            */
+
+            const respuesta =
+                await fetch(
+                    API + busqueda
+                );
+
 
             if (!respuesta.ok) {
-                throw new Error("Pokémon no encontrado");
+
+                throw new Error(
+                    "Pokémon no encontrado"
+                );
+
             }
 
-            const pokemon = await respuesta.json();
 
-            pokemonActual = pokemon;
+            const pokemon =
+                await respuesta.json();
 
-            mostrarPokemon(pokemon);
 
-            mostrarMensaje("");
+            pokemonActual =
+                pokemon;
+
+
+            mostrarPokemon(
+                pokemon
+            );
+
 
         } catch (error) {
 
-            document.getElementById("pokemonCard").style.display = "none";
+            document
+                .getElementById(
+                    "pokemonCard"
+                )
+                .style.display =
+                "none";
+
 
             mostrarMensaje(
-                "❌ No encontramos ese Pokémon."
+                "❌ No encontramos ese Pokémon. Prueba con otro nombre o número."
             );
 
         }
 
+
         mostrarLoading(false);
+
     }
 
 
-    // --------------------------------
-    // MOSTRAR POKÉMON
-    // --------------------------------
+    /* =====================================
+       MOSTRAR POKÉMON
+    ===================================== */
 
     function mostrarPokemon(pokemon) {
 
         const card =
-            document.getElementById("pokemonCard");
-
-        card.style.display = "block";
-
-
-        // Imagen
-        document.getElementById("pokemonImage").src =
-            pokemon.sprites.other["official-artwork"].front_default;
+            document.getElementById(
+                "pokemonCard"
+            );
 
 
-        // Nombre
-        document.getElementById("pokemonName").textContent =
+        card.style.display =
+            "block";
+
+
+        /* Imagen */
+
+        const imagen =
+            pokemon
+                .sprites
+                .other
+                .showdown
+                ?.front_default
+            ||
+            pokemon
+                .sprites
+                .other
+                ["official-artwork"]
+                .front_default;
+
+
+        document
+            .getElementById(
+                "pokemonImage"
+            )
+            .src =
+            imagen;
+
+
+        /* Nombre */
+
+        document
+            .getElementById(
+                "pokemonName"
+            )
+            .textContent =
             pokemon.name;
 
 
-        // Número
-        document.getElementById("pokemonNumber").textContent =
-            "#" + String(pokemon.id).padStart(3, "0");
+        /* Número */
+
+        document
+            .getElementById(
+                "pokemonNumber"
+            )
+            .textContent =
+            "#" +
+            String(
+                pokemon.id
+            ).padStart(
+                3,
+                "0"
+            );
 
 
-        // Peso
-        document.getElementById("pokemonWeight").textContent =
-            (pokemon.weight / 10) + " kg";
+        /* Peso */
+
+        document
+            .getElementById(
+                "pokemonWeight"
+            )
+            .textContent =
+            (
+                pokemon.weight / 10
+            ) +
+            " kg";
 
 
-        // Altura
-        document.getElementById("pokemonHeight").textContent =
-            (pokemon.height / 10) + " m";
+        /* Altura */
+
+        document
+            .getElementById(
+                "pokemonHeight"
+            )
+            .textContent =
+            (
+                pokemon.height / 10
+            ) +
+            " m";
 
 
-        // Tipos
+        /* Tipos */
+
         const typesContainer =
-            document.getElementById("pokemonTypes");
+            document.getElementById(
+                "pokemonTypes"
+            );
 
-        typesContainer.innerHTML = "";
 
-        pokemon.types.forEach(tipo => {
+        typesContainer.innerHTML =
+            "";
 
-            const span =
-                document.createElement("span");
 
-            span.className =
-                "type " + tipo.type.name;
+        pokemon.types.forEach(
+            tipo => {
 
-            span.textContent =
-                tipo.type.name;
+                const span =
+                    document.createElement(
+                        "span"
+                    );
 
-            typesContainer.appendChild(span);
 
-        });
+                span.className =
+                    "type " +
+                    tipo.type.name;
 
+
+                span.textContent =
+                    tipo.type.name;
+
+
+                typesContainer.appendChild(
+                    span
+                );
+
+            }
+        );
+
+
+        /* Estadísticas */
+
+        mostrarEstadisticas(
+            pokemon
+        );
+
+
+        /* Botones */
 
         actualizarBotones();
 
     }
 
 
-    // --------------------------------
-    // FAVORITOS
-    // --------------------------------
+    /* =====================================
+       ESTADÍSTICAS
+    ===================================== */
+
+    function mostrarEstadisticas(
+        pokemon
+    ) {
+
+        const container =
+            document.getElementById(
+                "baseStats"
+            );
+
+
+        container.innerHTML =
+            "";
+
+
+        pokemon.stats.forEach(
+            stat => {
+
+                const nombre =
+                    stat.stat.name;
+
+
+                const valor =
+                    stat.base_stat;
+
+
+                const porcentaje =
+                    Math.min(
+                        valor / 2.55,
+                        100
+                    );
+
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "stat-row";
+
+
+                row.innerHTML = `
+
+                    <div class="stat-info">
+
+                        <span>
+                            ${nombre}
+                        </span>
+
+                        <strong>
+                            ${valor}
+                        </strong>
+
+                    </div>
+
+                    <div class="bar">
+
+                        <div
+                            class="bar-fill"
+                            style="width:${porcentaje}%"
+                        ></div>
+
+                    </div>
+
+                `;
+
+
+                container.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =====================================
+       FAVORITOS
+    ===================================== */
 
     function toggleFavorito() {
 
-        if (!pokemonActual) return;
+        if (!pokemonActual)
+            return;
 
-        const id = pokemonActual.id;
 
-        if (favoritos.includes(id)) {
+        const id =
+            pokemonActual.id;
+
+
+        if (
+            favoritos.includes(id)
+        ) {
 
             favoritos =
                 favoritos.filter(
-                    pokemonId => pokemonId !== id
+                    pokemonId =>
+                        pokemonId !== id
                 );
 
         } else {
@@ -459,30 +1183,42 @@
 
         }
 
+
         localStorage.setItem(
             "favoritos",
-            JSON.stringify(favoritos)
+            JSON.stringify(
+                favoritos
+            )
         );
 
+
         actualizarBotones();
+
     }
 
 
-    // --------------------------------
-    // CAPTURADOS
-    // --------------------------------
+    /* =====================================
+       CAPTURAR
+    ===================================== */
 
     function toggleCapturado() {
 
-        if (!pokemonActual) return;
+        if (!pokemonActual)
+            return;
 
-        const id = pokemonActual.id;
 
-        if (capturados.includes(id)) {
+        const id =
+            pokemonActual.id;
+
+
+        if (
+            capturados.includes(id)
+        ) {
 
             capturados =
                 capturados.filter(
-                    pokemonId => pokemonId !== id
+                    pokemonId =>
+                        pokemonId !== id
                 );
 
         } else {
@@ -491,116 +1227,281 @@
 
         }
 
+
         localStorage.setItem(
             "capturados",
-            JSON.stringify(capturados)
+            JSON.stringify(
+                capturados
+            )
         );
+
 
         actualizarBotones();
 
         actualizarContador();
+
     }
 
 
-    // --------------------------------
-    // ACTUALIZAR BOTONES
-    // --------------------------------
+    /* =====================================
+       ACTUALIZAR BOTONES
+    ===================================== */
 
     function actualizarBotones() {
 
-        if (!pokemonActual) return;
-
-        const id = pokemonActual.id;
-
-        const favoriteButton =
-            document.getElementById("favoriteButton");
-
-        const capturedButton =
-            document.getElementById("capturedButton");
+        if (!pokemonActual)
+            return;
 
 
-        if (favoritos.includes(id)) {
+        const id =
+            pokemonActual.id;
 
-            favoriteButton.textContent =
-                " En favoritos";
+
+        const favorito =
+            document.getElementById(
+                "favoriteButton"
+            );
+
+
+        const capturado =
+            document.getElementById(
+                "capturedButton"
+            );
+
+
+        if (
+            favoritos.includes(id)
+        ) {
+
+            favorito.textContent =
+                "💛 En favoritos";
 
         } else {
 
-            favoriteButton.textContent =
-                " Favorito";
+            favorito.textContent =
+                "❤️ Favorito";
 
         }
 
 
-        if (capturados.includes(id)) {
+        if (
+            capturados.includes(id)
+        ) {
 
-            capturedButton.textContent =
-                " Capturado";
+            capturado.textContent =
+                "✅ Capturado";
 
         } else {
 
-            capturedButton.textContent =
-                " Capturar";
+            capturado.textContent =
+                "🎯 Capturar";
 
         }
 
     }
 
 
-    // --------------------------------
-    // CONTADOR
-    // --------------------------------
+    /* =====================================
+       CONTADOR
+    ===================================== */
 
     function actualizarContador() {
 
-        document.getElementById("counter").textContent =
+        document
+            .getElementById(
+                "counter"
+            )
+            .textContent =
             capturados.length;
 
     }
 
 
-    // --------------------------------
-    // MENSAJES
-    // --------------------------------
+    /* =====================================
+       ANTERIOR
+    ===================================== */
 
-    function mostrarMensaje(texto) {
+    function pokemonAnterior() {
 
-        document.getElementById("message").textContent =
+        if (!pokemonActual)
+            return;
+
+
+        if (
+            pokemonActual.id <= 1
+        ) {
+
+            buscarPorNumero(1025);
+
+            return;
+        }
+
+
+        buscarPorNumero(
+            pokemonActual.id - 1
+        );
+
+    }
+
+
+    /* =====================================
+       SIGUIENTE
+    ===================================== */
+
+    function pokemonSiguiente() {
+
+        if (!pokemonActual)
+            return;
+
+
+        if (
+            pokemonActual.id >= 1025
+        ) {
+
+            buscarPorNumero(1);
+
+            return;
+        }
+
+
+        buscarPorNumero(
+            pokemonActual.id + 1
+        );
+
+    }
+
+
+    /* =====================================
+       BUSCAR POR NÚMERO
+    ===================================== */
+
+    function buscarPorNumero(
+        numero
+    ) {
+
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .value =
+            numero;
+
+
+        buscarPokemon();
+
+    }
+
+
+    /* =====================================
+       MENSAJES
+    ===================================== */
+
+    function mostrarMensaje(
+        texto
+    ) {
+
+        document
+            .getElementById(
+                "message"
+            )
+            .textContent =
             texto;
 
     }
 
 
-    // --------------------------------
-    // LOADING
-    // --------------------------------
+    /* =====================================
+       LOADING
+    ===================================== */
 
-    function mostrarLoading(mostrar) {
+    function mostrarLoading(
+        mostrar
+    ) {
 
-        document.getElementById("loading").style.display =
-            mostrar ? "block" : "none";
+        document
+            .getElementById(
+                "loading"
+            )
+            .style.display =
+            mostrar
+                ? "block"
+                : "none";
 
     }
 
 
-    // --------------------------------
-    // ENTER PARA BUSCAR
-    // --------------------------------
+    /* =====================================
+       ENTER
+    ===================================== */
 
     document
-        .getElementById("searchInput")
-        .addEventListener("keypress", function(event) {
+        .getElementById(
+            "searchInput"
+        )
+        .addEventListener(
+            "keydown",
+            function(event) {
 
-            if (event.key === "Enter") {
-                buscarPokemon();
+                if (
+                    event.key ===
+                    "Enter"
+                ) {
+
+                    buscarPokemon();
+
+                }
+
             }
+        );
 
-        });
+
+    /* =====================================
+       SERVICE WORKER
+    ===================================== */
+
+    if (
+        "serviceWorker"
+        in navigator
+    ) {
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                navigator
+                    .serviceWorker
+                    .register(
+                        "./service-worker.js"
+                    )
+                    .then(
+                        registration => {
+
+                            console.log(
+                                "✅ Service Worker registrado"
+                            );
+
+                        }
+                    )
+                    .catch(
+                        error => {
+
+                            console.error(
+                                "❌ Error en Service Worker:",
+                                error
+                            );
+
+                        }
+                    );
+
+            }
+        );
+
+    }
 
 
-    // --------------------------------
-    // INICIO
-    // --------------------------------
+    /* =====================================
+       INICIO
+    ===================================== */
 
     actualizarContador();
 
