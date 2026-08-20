@@ -1,0 +1,18 @@
+{
+    "name": "Pokédex GO",
+    "short_name": "Pokédex GO",
+    "description": "Pokédex PWA para buscar y coleccionar Pokémon",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#b71c1c",
+    "theme_color": "#e53935",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/5/51/Pokebola-pokeball-png-0.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
